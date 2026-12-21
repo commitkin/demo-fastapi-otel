@@ -1,0 +1,24 @@
+[project]
+dependencies = [
+    "starlette>=1.6.0",
+    "anyio>=4.1.0",
+    "pydantic>=2.9.0",
+    "typing-extensions>=4.8.0",
+    "typing-inspection>=0.4.2",
+    "annotated-doc>=0.0.2",
+    "opentelemetry-api>=1.44.0",
+]
+
+[tool.pytest]
+minversion = "9.0"
+addopts = [
+  "--strict-config",
+  "--strict-markers",
+  "--ignore=docs_src",
+]
+strict_xfail = true
+filterwarnings = [
+    "error",
+]
+timeout = "20"
+
