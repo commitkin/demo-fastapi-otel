@@ -1,0 +1,53 @@
+Local offline replay | Linux x86-64 | CPython 3.14.2 | pytest 9.1.1
+Image ID cd90433e3ff5766cd1cd210610cf2fc411a2718a9ea8ef1b90a41d6ba019b2ff
+FastAPI 0ff563d328525a8e963d2ecc50e0e63ad737af06
+SDK 1.46.0.dev0 and semantic conventions 0.67b0.dev0 built from 9ec2d312462e12ae5677a6a4dc1c03b0deb32af5
+Fresh offline builds, isolated installs, pip check and wheel RECORD verification
+python -m pytest tests/test_telemetry/test_exceptions.py::test_exception_is_logged_once_with_trace_context
+requirements.txt sha256 c0251e9bda97c893a5cba44322862e16b7782001140ee38551dc10818d7f6a67
+
+base
+COMMITKIN_PACKAGE {"installed": "4f7da133f8f0ab3d95d9f7e11bc91bad597dfc6d357c0d88a9ea71f501b39204", "artifact": "4f7da133f8f0ab3d95d9f7e11bc91bad597dfc6d357c0d88a9ea71f501b39204", "dependencies": "292d23f5df58a37ed96cec3d07eda7e6741a4f531c98c80958010f416adc0d65"}
+collected 2 items
+tests/test_telemetry/test_exceptions.py ..                               [100%]
+2 passed in 0.39s
+Supplementary diagnostic replay of the same node. A thread trace observes exceptions suppressed by TestClient. Imported module bytes verified against the installed wheel.
+diagnostic exit 0
+path= /tmp/commitkin-venv/lib/python3.14/site-packages/opentelemetry/_logs/_internal/__init__.py sha256= d775b5f78fa5baf590d2338f9018fbeb7264d82e36f690bb2b2f6545d681e0f2
+SDK 1.46.0.dev /tmp/commitkin-venv/lib/python3.14/site-packages/opentelemetry/sdk/_logs/__init__.py
+
+head
+COMMITKIN_PACKAGE {"installed": "e16fc655811c284485df57586b85b94f5302c8a2415d6a8b8bb1ac2eb08ea4ea", "artifact": "e16fc655811c284485df57586b85b94f5302c8a2415d6a8b8bb1ac2eb08ea4ea", "dependencies": "292d23f5df58a37ed96cec3d07eda7e6741a4f531c98c80958010f416adc0d65"}
+collected 2 items
+tests/test_telemetry/test_exceptions.py FF                               [100%]
+>       (data,) = logs.get_finished_logs()
+E       ValueError: not enough values to unpack (expected 1, got 0)
+tests/test_telemetry/test_exceptions.py:30: ValueError
+>       (data,) = logs.get_finished_logs()
+E       ValueError: not enough values to unpack (expected 1, got 0)
+tests/test_telemetry/test_exceptions.py:30: ValueError
+2 failed in 0.54s
+Supplementary diagnostic replay of the same node. A thread trace observes exceptions suppressed by TestClient. Imported module bytes verified against the installed wheel.
+diagnostic _asgi.py:332 TypeError: get_logger() takes 1 positional argument but 3 positional arguments (and 1 keyword-only argument) were given
+diagnostic _asgi.py:332 TypeError: get_logger() takes 1 positional argument but 3 positional arguments (and 1 keyword-only argument) were given
+diagnostic exit 1
+path= /tmp/commitkin-venv/lib/python3.14/site-packages/opentelemetry/_logs/_internal/__init__.py sha256= 9c25a1263a06efcf36cb12bd92f2f6dfb392660f9ab3e85aaf7ef304868a5153
+SDK 1.46.0.dev /tmp/commitkin-venv/lib/python3.14/site-packages/opentelemetry/sdk/_logs/__init__.py
+
+retry
+COMMITKIN_PACKAGE {"installed": "e16fc655811c284485df57586b85b94f5302c8a2415d6a8b8bb1ac2eb08ea4ea", "artifact": "e16fc655811c284485df57586b85b94f5302c8a2415d6a8b8bb1ac2eb08ea4ea", "dependencies": "292d23f5df58a37ed96cec3d07eda7e6741a4f531c98c80958010f416adc0d65"}
+collected 2 items
+tests/test_telemetry/test_exceptions.py FF                               [100%]
+>       (data,) = logs.get_finished_logs()
+E       ValueError: not enough values to unpack (expected 1, got 0)
+tests/test_telemetry/test_exceptions.py:30: ValueError
+>       (data,) = logs.get_finished_logs()
+E       ValueError: not enough values to unpack (expected 1, got 0)
+tests/test_telemetry/test_exceptions.py:30: ValueError
+2 failed in 0.47s
+Supplementary diagnostic replay of the same node. A thread trace observes exceptions suppressed by TestClient. Imported module bytes verified against the installed wheel.
+diagnostic _asgi.py:332 TypeError: get_logger() takes 1 positional argument but 3 positional arguments (and 1 keyword-only argument) were given
+diagnostic _asgi.py:332 TypeError: get_logger() takes 1 positional argument but 3 positional arguments (and 1 keyword-only argument) were given
+diagnostic exit 1
+path= /tmp/commitkin-venv/lib/python3.14/site-packages/opentelemetry/_logs/_internal/__init__.py sha256= 9c25a1263a06efcf36cb12bd92f2f6dfb392660f9ab3e85aaf7ef304868a5153
+SDK 1.46.0.dev /tmp/commitkin-venv/lib/python3.14/site-packages/opentelemetry/sdk/_logs/__init__.py

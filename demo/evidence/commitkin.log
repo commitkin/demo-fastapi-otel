@@ -1,0 +1,40 @@
+Commitkin App 2043789 | commitkin/demo-opentelemetry-api PR 1 | check 157106186230
+Run 01a29a61-629b-7a99-bf9c-561d572fc4cf | execution 01a29a61-62b7-7c7d-aea6-167e547e2b69
+Regression (candidate_failed). One attempt per side, no hosted retry.
+Consumer workflow 50896628428 attempt 1 | .github/workflows/commitkin-compatibility.yml
+Workflow delivery succeeded. The downstream compatibility check failed.
+Base ec0497a55d5915c3d948917a15938f049c30b756 from OpenTelemetry Python 9ec2d312462e12ae5677a6a4dc1c03b0deb32af5
+Head 3eeb2855d904c8caa0c8027be35a7fbdbea78df6 from OpenTelemetry Python b63fee68c1b816addaaa402d484f875241d07d66
+Tested merge 0be685d212446cb59dd04aa2b8257ceaaa64d951 with those two parents and the same tree as head
+Consumer commitkin/demo-fastapi-otel a64e708922b3c5707e66a56e5c731e4cd76f8c22 from FastAPI 0ff563d328525a8e963d2ecc50e0e63ad737af06
+Image configuration sha256:cd90433e3ff5766cd1cd210610cf2fc411a2718a9ea8ef1b90a41d6ba019b2ff linux/amd64
+Runner sha256 303a24a9cbad059e01d9125a49a9f2644bd1ac4c9e514043e05c713323fd8737
+python -m pytest tests/test_telemetry/test_exceptions.py::test_exception_is_logged_once_with_trace_context
+
+Selected hosted workflow lines in execution order. See local.log for the independent trace.
+
+Base
+Created wheel for opentelemetry-api: filename=opentelemetry_api-1.46.0.dev0-py3-none-any.whl size=64771 sha256=4f7da133f8f0ab3d95d9f7e11bc91bad597dfc6d357c0d88a9ea71f501b39204
+Created wheel for opentelemetry-sdk: filename=opentelemetry_sdk-1.46.0.dev0-py3-none-any.whl size=144321 sha256=9377e37d6e3597cff75bb922655fd42c543cc5ae3503dabe10ec274bb9adc519
+Created wheel for opentelemetry-semantic-conventions: filename=opentelemetry_semantic_conventions-0.67b0.dev0-py3-none-any.whl size=223114 sha256=1364db9d8cef871a462cc88137630b9669c314e3edd00b7d9a126a6f5ba02143
+No broken requirements found.
+COMMITKIN_PACKAGE {"installed": "4f7da133f8f0ab3d95d9f7e11bc91bad597dfc6d357c0d88a9ea71f501b39204", "artifact": "4f7da133f8f0ab3d95d9f7e11bc91bad597dfc6d357c0d88a9ea71f501b39204", "dependencies": "292d23f5df58a37ed96cec3d07eda7e6741a4f531c98c80958010f416adc0d65"}
+platform linux -- Python 3.14.2, pytest-9.1.1, pluggy-1.6.0
+============================== 2 passed in 0.40s ===============================
+COMMITKIN_RESULTS {"passed": 2, "failures": []}
+
+Proposed merge
+Created wheel for opentelemetry-api: filename=opentelemetry_api-1.46.0.dev0-py3-none-any.whl size=64762 sha256=e16fc655811c284485df57586b85b94f5302c8a2415d6a8b8bb1ac2eb08ea4ea
+Created wheel for opentelemetry-sdk: filename=opentelemetry_sdk-1.46.0.dev0-py3-none-any.whl size=144321 sha256=9377e37d6e3597cff75bb922655fd42c543cc5ae3503dabe10ec274bb9adc519
+Created wheel for opentelemetry-semantic-conventions: filename=opentelemetry_semantic_conventions-0.67b0.dev0-py3-none-any.whl size=223114 sha256=1364db9d8cef871a462cc88137630b9669c314e3edd00b7d9a126a6f5ba02143
+No broken requirements found.
+COMMITKIN_PACKAGE {"installed": "e16fc655811c284485df57586b85b94f5302c8a2415d6a8b8bb1ac2eb08ea4ea", "artifact": "e16fc655811c284485df57586b85b94f5302c8a2415d6a8b8bb1ac2eb08ea4ea", "dependencies": "292d23f5df58a37ed96cec3d07eda7e6741a4f531c98c80958010f416adc0d65"}
+platform linux -- Python 3.14.2, pytest-9.1.1, pluggy-1.6.0
+>       (data,) = logs.get_finished_logs()
+E       ValueError: not enough values to unpack (expected 1, got 0)
+tests/test_telemetry/test_exceptions.py:30: ValueError
+>       (data,) = logs.get_finished_logs()
+E       ValueError: not enough values to unpack (expected 1, got 0)
+tests/test_telemetry/test_exceptions.py:30: ValueError
+============================== 2 failed in 0.42s ===============================
+COMMITKIN_RESULTS {"passed": 0, "failures": ["tests/test_telemetry/test_exceptions.py::test_exception_is_logged_once_with_trace_context[True] call ValueError: not enough values to unpack (expected 1, got 0)", "tests/test_telemetry/test_exceptions.py::test_exception_is_logged_once_with_trace_context[False] call ValueError: not enough values to unpack (expected 1, got 0)"]}
